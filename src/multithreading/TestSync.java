@@ -1,0 +1,40 @@
+package multithreading;
+
+class Table {
+    synchronized void printTable(int n) {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(n * i);
+            try {
+                Thread.sleep(500);
+            } catch (Exception e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+
+class MyRunnable2 implements Runnable {
+    Table t;
+    int num;
+
+    MyRunnable2(Table t, int num) {
+        this.t = t;
+        this.num = num;
+    }
+
+    public void run() {
+        t.printTable(num);
+    }
+}
+
+public class TestSync {
+    public static void main(String[] args) {
+        Table obj = new Table();
+
+        Thread t1 = new Thread(new MyRunnable2(obj, 5));
+        Thread t2 = new Thread(new MyRunnable2(obj, 10));
+
+        t1.start();
+        t2.start();
+    }
+}
